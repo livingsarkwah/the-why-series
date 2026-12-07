@@ -1,0 +1,34 @@
+.public-site .site-head{background:#f5f0e6}
+.public-site .top-action{border-radius:0}
+.hero-band{background:#142f25;color:#f5f0e6;border-bottom:4px solid #b89959}
+.hero-band .hero{padding-block:clamp(30px,5vw,74px);grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+.hero-band h1{color:#fff8e8;font-size:clamp(3rem,6.2vw,6.5rem);line-height:1.01;max-width:8.5em}
+.hero-band h1 em,.hero-band .eyebrow{color:#e6c688}
+.hero-band .eyebrow>span{background:#e6c688}
+.hero-band .hero-copy p{color:#eee6d8}
+.hero-band .btn{border-radius:0;background:#ebcd91;border-color:#ebcd91;color:#142f25}
+.hero-band .btn:hover{background:#fff2cc}
+.hero-band .btn.outline{background:transparent;border-color:#a6ad9c;color:#fff8e8}
+.hero-band .btn.outline:hover{background:#274b3b}
+.hero-plate{min-width:0;border:1px solid #778675;padding:9px;margin:0}
+.hero-plate .art{border-radius:0;aspect-ratio:1.2}
+.hero-plate .art-index{display:none}
+.hero-plate figcaption{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 3px 0;font-size:14px;color:#eee6d8}
+.hero-plate figcaption span:first-child{letter-spacing:.14em;color:#e6c688;font-weight:700}
+.public-site .feature-wrap:has(.feature){padding-top:26px}
+.public-site .feature{background:#eee4d2;color:#272925;border-radius:0;border-block:1px solid #b9a88b}
+.public-site .feature h2,.public-site .feature p,.public-site .feature-label small,.public-site .feature .meta,.public-site .feature-label b{color:#183f32}
+.public-site .question-icon,.public-site .feature-button{color:#183f32;border-color:#776c55}
+.public-site .feature-button:hover{background:#ded1b8}
+.public-site .feature-label{border-color:#b9a88b}
+.reading-room .section-head{border-bottom:1px solid #a99b83;padding-bottom:10px}
+.reading-room .cards{grid-template-columns:minmax(0,1.35fr) repeat(2,minmax(0,1fr))}
+.public-site .card{border-radius:0}
+.reading-empty{padding:21px 0;color:#56594f}
+.public-site .manifesto{background:#e7dbc5;border-top:1px solid #b4a17d}
+.public-site .manifesto h2{max-width:16ch;font-size:clamp(2.3rem,5vw,4.6rem)}
+.public-site footer{background:#142f25;color:#f5f0e6}
+.public-site footer .brand{color:#f5f0e6}
+.public-site footer .copyright{border-color:#778675}
+@media(max-width:780px){.hero-band .hero{grid-template-columns:1fr}.hero-band h1{max-width:11em}.hero-plate .art{aspect-ratio:1.55}.reading-room .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.reading-room .cards{grid-template-columns:1fr}}
