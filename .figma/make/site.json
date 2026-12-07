@@ -1,7 +1,8 @@
 {
+  "title": "The Why Series",
   "description": "Explore clear, thoughtfully sourced explanations of questions about Islam, with an editorial publication library for curious Muslims and non-Muslims.",
   "robots": {
-    "index": false
+    "index": true
   },
   "accessibility": {
     "addBypassLinks": false,

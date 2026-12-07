@@ -22,6 +22,6 @@ export const samples:Entry[]=[
 ];
 export function useLibrary(){
  const [rows,setRows]=useState(samples);
- useEffect(()=>{let active=true;db.from('why_entries').select('*').eq('published',true).order('ordering').then(({data,error})=>{if(active&&!error&&data){const entries=data as Entry[];setRows(entries.length?entries:samples);}});return()=>{active=false;};},[]);
+ useEffect(()=>{let active=true;db.from('why_entries').select('*').eq('published',true).order('ordering').then(({data,error})=>{if(active&&!error&&data){const entries=data as Entry[];setRows(entries.some(entry=>entry.kind!=='category')?entries:samples);}});return()=>{active=false;};},[]);
  return {rows};
 }

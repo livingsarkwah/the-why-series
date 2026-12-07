@@ -1,1 +1,1 @@
-{"rewrites":[{"source":"/((?!assets/|threshold.png).*)","destination":"/index.html"}]}
+{"rewrites":[{"source":"/((?!api/|assets/|threshold.png).*)","destination":"/index.html"}]}

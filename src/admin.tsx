@@ -23,7 +23,19 @@ export function Admin(){
  useEffect(()=>{if(pubEditor&&(id==='new'||current))setDraft(current?structuredClone(current):blank('publication'));},[pathname,current]);
  async function save(item:Entry,back=false){
   if(busy)return;const slug=slugify(item.slug||item.title);if(!item.title.trim()||!slug){setError('Add a title and a valid slug.');return;}
-  setBusy(true);setError('');const {error}=await db.from('why_entries').upsert({...item,title:item.title.trim(),slug,updated_at:new Date().toISOString()});setBusy(false);if(error){setError(error.message);return;}await refresh();setDraft(null);setPreview(false);if(back)go('/admin/publications');
+  setBusy(true);setError('');const {error}=await db.from('why_entries').upsert({...item,title:item.title.trim(),slug,updated_at:new Date().toISOString()});if(error){setBusy(false);setError(error.message);return;}
+  if(item.kind==='publication'&&item.published){
+   try{
+    const {data:{session:currentSession}}=await db.auth.getSession();
+    if(!currentSession){setError('Publication saved, but the newsletter could not be sent because the admin session expired.');}
+    else{
+     const response=await fetch('/api/announce-publication',{method:'POST',headers:{'Content-Type':'application/json',Authorization:`Bearer ${currentSession.access_token}`},body:JSON.stringify({publicationId:item.id})});
+     const result=await response.json();
+     if(!response.ok)setError(result.error||'Publication saved, but the newsletter announcement failed. Save again to retry.');
+    }
+   }catch{setError('Publication saved, but the newsletter announcement failed. Save again to retry.');}
+  }
+  setBusy(false);await refresh();setDraft(null);setPreview(false);if(back)go('/admin/publications');
  }
  async function remove(item:Entry){if(!window.confirm(`Delete “${item.title}”? This cannot be undone.`))return;const {error}=await db.from('why_entries').delete().eq('id',item.id);if(error)setError(error.message);else void refresh();}
  if(session===undefined||(session&&allowed===null))return <main className="wrap page"><p role="status">Checking editorial access…</p></main>;
